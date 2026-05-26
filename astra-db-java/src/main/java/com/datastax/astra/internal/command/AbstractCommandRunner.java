@@ -146,6 +146,8 @@ public abstract class AbstractCommandRunner<OPTIONS extends BaseOptions<?>> impl
     /** json inputs */
     protected static final String OPTIONS_RERANK_ON = "rerankOn";
     /** json inputs */
+    protected static final String OPTIONS_RERANK = "rerank";
+    /** json inputs */
     protected static final String OPTIONS_INCLUDE_SORT_VECTOR = "includeSortVector";
     /** json inputs */
     protected static final String OPTIONS_INCLUDE_SCORES = "includeScores";

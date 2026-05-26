@@ -26,6 +26,7 @@ import com.datastax.astra.client.core.paging.CursorState;
 import com.datastax.astra.client.core.query.Filter;
 import com.datastax.astra.client.core.query.Projection;
 import com.datastax.astra.client.core.query.Sort;
+import com.datastax.astra.client.core.rerank.RerankServiceOptions;
 import com.datastax.astra.client.core.rerank.RerankedResult;
 import com.datastax.astra.client.core.vector.DataAPIVector;
 import com.datastax.astra.internal.command.AbstractCursor;
@@ -179,6 +180,19 @@ public class CollectionFindAndRerankCursor<T, R> extends AbstractCursor<T, Reran
         checkIdleState();
         CollectionFindAndRerankCursor<T, R> newCursor = this.clone();
         newCursor.options.limit(newLimit);
+        return newCursor;
+    }
+
+    /**
+     * Creates a new {@link CollectionFindAndRerankCursor} with a reranking service override.
+     *
+     * @param rerank the reranking service override to use for this operation
+     * @return a new {@link CollectionFindAndRerankCursor} instance with the specified reranking service override
+     */
+    public CollectionFindAndRerankCursor<T, R> rerank(RerankServiceOptions rerank) {
+        checkIdleState();
+        CollectionFindAndRerankCursor<T, R> newCursor = this.clone();
+        newCursor.options.rerank(rerank);
         return newCursor;
     }
 

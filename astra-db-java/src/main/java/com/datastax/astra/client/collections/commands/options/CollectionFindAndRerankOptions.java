@@ -26,6 +26,7 @@ import com.datastax.astra.client.core.hybrid.HybridLimits;
 import com.datastax.astra.client.core.options.BaseOptions;
 import com.datastax.astra.client.core.query.Projection;
 import com.datastax.astra.client.core.query.Sort;
+import com.datastax.astra.client.core.rerank.RerankServiceOptions;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
@@ -72,6 +73,11 @@ public class CollectionFindAndRerankOptions extends BaseOptions<CollectionFindAn
     String rerankQuery;
 
     /**
+     * Per-command reranking service override.
+     */
+    RerankServiceOptions rerank;
+
+    /**
      * Options for hybrid projection
      */
     Boolean includeScores = false;
@@ -101,6 +107,7 @@ public class CollectionFindAndRerankOptions extends BaseOptions<CollectionFindAn
         this.limit            = other.limit;
         this.rerankOn         = other.rerankOn;
         this.rerankQuery      = other.rerankQuery;
+        this.rerank           = other.rerank;
         this.includeScores    = other.includeScores;
         this.includeSortVector = other.includeSortVector;
     }
@@ -220,6 +227,17 @@ public class CollectionFindAndRerankOptions extends BaseOptions<CollectionFindAn
      */
     public CollectionFindAndRerankOptions rerankQuery(String rerankQuery) {
         this.rerankQuery = rerankQuery;
+        return this;
+    }
+
+    /**
+     * Add a rerank service override in the find block.
+     *
+     * @param rerank value for rerank options
+     * @return current command
+     */
+    public CollectionFindAndRerankOptions rerank(RerankServiceOptions rerank) {
+        this.rerank = rerank;
         return this;
     }
 }
